@@ -1,5 +1,5 @@
 resource "helm_release" "kubernetes_efs_csi_driver" {
-  depends_on = [var.mod_dependency, kubernetes_namespace.kubernetes_efs_csi_driver]
+  depends_on = [var.mod_dependency, kubernetes_namespace_v1.kubernetes_efs_csi_driver]
   count      = var.enabled ? 1 : 0
   name       = var.helm_chart_name
   chart      = var.helm_chart_release_name
